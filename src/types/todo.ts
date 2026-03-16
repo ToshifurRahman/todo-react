@@ -17,3 +17,14 @@ export type TodoEditProps = {
   setTodos: React.Dispatch<React.SetStateAction<Todo[]>>;
   onCancel: () => void;
 };
+
+export type FilterBarProps = {
+  filter: "all" | "completed" | "remaining";
+  setFilter: React.Dispatch<
+    React.SetStateAction<"all" | "completed" | "remaining">
+  >;
+};
+
+export type TodoInputProps = {
+  setTodos: React.Dispatch<React.SetStateAction<Todo[]>>;
+};
