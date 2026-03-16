@@ -1,10 +1,18 @@
 import { useEffect, useState } from "react";
-import "./App.css";
 import CongratsMessage from "./components/CongratsMessage";
 import FilterBar from "./components/FilterBar";
 import TodoInput from "./components/TodoList/TodoInput";
 import TodoList from "./components/TodoList/TodoList";
 import type { Todo } from "./types/todo";
+
+import {
+  Container,
+  MantineProvider,
+  Paper,
+  Stack,
+  Text,
+  Title,
+} from "@mantine/core";
 
 function App() {
   const [todos, setTodos] = useState<Todo[]>(() => {
@@ -31,15 +39,26 @@ function App() {
   }, [todos]);
 
   return (
-    <>
-      <h2>Welcome to TODO App</h2>
-      <TodoInput setTodos={setTodos} />
-      <FilterBar filter={filter} setFilter={setFilter} />
-      <TodoList todos={filteredTodos} setTodos={setTodos} />
-      {todos.length > 0 && todos.every((todo) => todo.completed) && (
-        <CongratsMessage />
-      )}
-    </>
+    <MantineProvider defaultColorScheme="dark">
+      <Container size="sm" py="xl">
+        <Paper withBorder shadow="md" p="lg" radius="lg">
+          <Stack gap="md">
+            <div style={{ textAlign: "center" }}>
+              <Title order={2}>TODO App</Title>
+              <Text c="dimmed" size="sm">
+                Manage your tasks with quick actions and clean filters.
+              </Text>
+            </div>
+            <TodoInput setTodos={setTodos} />
+            <FilterBar filter={filter} setFilter={setFilter} />
+            <TodoList todos={filteredTodos} setTodos={setTodos} />
+            {todos.length > 0 && todos.every((todo) => todo.completed) && (
+              <CongratsMessage />
+            )}
+          </Stack>
+        </Paper>
+      </Container>
+    </MantineProvider>
   );
 }
 

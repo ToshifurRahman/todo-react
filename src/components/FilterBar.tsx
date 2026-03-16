@@ -1,19 +1,26 @@
+import { SegmentedControl, Stack, Text } from "@mantine/core";
 import type { FilterBarProps } from "../types/todo";
 
 function FilterBar({ filter, setFilter }: FilterBarProps) {
   return (
-    <div>
-      <select
+    <Stack gap={6}>
+      <Text size="sm" fw={500}>
+        Filter todos
+      </Text>
+      <SegmentedControl
+        fullWidth
+        radius="md"
         value={filter}
-        onChange={(e) =>
-          setFilter(e.target.value as "all" | "completed" | "remaining")
+        onChange={(value) =>
+          setFilter(value as "all" | "completed" | "remaining")
         }
-      >
-        <option value="all">All</option>
-        <option value="completed">Completed</option>
-        <option value="remaining">Remaining</option>
-      </select>
-    </div>
+        data={[
+          { label: "All", value: "all" },
+          { label: "Completed", value: "completed" },
+          { label: "Remaining", value: "remaining" },
+        ]}
+      />
+    </Stack>
   );
 }
 

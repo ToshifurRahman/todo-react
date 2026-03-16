@@ -1,3 +1,4 @@
+import { Button, Group, NativeSelect, TextInput } from "@mantine/core";
 import type { Todo, TodoInputProps } from "../../types/todo";
 
 function TodoInput({ setTodos }: TodoInputProps) {
@@ -26,13 +27,31 @@ function TodoInput({ setTodos }: TodoInputProps) {
         }
       }}
     >
-      <input type="text" placeholder="Add a new todo..." name="title" />
-      <select name="priority" id="priority">
-        <option value="low">Low</option>
-        <option value="medium">Medium</option>
-        <option value="high">High</option>
-      </select>
-      <button type="submit">Add</button>
+      <Group align="end" wrap="nowrap">
+        <TextInput
+          style={{ flexGrow: 1 }}
+          type="text"
+          placeholder="Add a new todo..."
+          name="title"
+          label="Todo"
+          radius="md"
+          required
+        />
+        <NativeSelect
+          name="priority"
+          label="Priority"
+          defaultValue="medium"
+          radius="md"
+          data={[
+            { value: "low", label: "Low" },
+            { value: "medium", label: "Medium" },
+            { value: "high", label: "High" },
+          ]}
+        />
+        <Button type="submit" radius="md">
+          Add
+        </Button>
+      </Group>
     </form>
   );
 }

@@ -1,3 +1,4 @@
+import { Stack, Text, Title } from "@mantine/core";
 import type { Todo } from "../../types/todo";
 import TodoItem from "./TodoItem";
 
@@ -8,16 +9,18 @@ type TodoListProps = {
 
 function TodoList({ todos, setTodos }: TodoListProps) {
   return (
-    <div>
-      <h2>Todo List</h2>
-      <ul>
+    <Stack gap="sm">
+      <Title order={4}>Todo List</Title>
+      <Stack gap="xs">
         {todos.length > 0 ? (
-          todos.map((todo) => <TodoItem todo={todo} setTodos={setTodos} />)
+          todos.map((todo) => (
+            <TodoItem key={todo.id} todo={todo} setTodos={setTodos} />
+          ))
         ) : (
-          <p>No todos available.</p>
+          <Text c="dimmed">No todos available.</Text>
         )}
-      </ul>
-    </div>
+      </Stack>
+    </Stack>
   );
 }
 

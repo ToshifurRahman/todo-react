@@ -1,10 +1,12 @@
+import { Alert } from "@mantine/core";
+
 function CongratsMessage() {
   return (
-    <div className="congrats-message">
-      <h2>
+    <Alert color="teal" title="All done" radius="md" variant="light">
+      <strong>
         Congratulations! You have completed all your tasks for today. Great job!
-      </h2>
-    </div>
+      </strong>
+    </Alert>
   );
 }
 
