@@ -1,73 +1,98 @@
-# React + TypeScript + Vite
+# TODO App (React + TypeScript + Mantine)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern todo application built with React, TypeScript, and Mantine UI.
 
-Currently, two official plugins are available:
+This project helps users manage daily tasks with priority labels, filtering, inline editing, and local persistence.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## What this project does
 
-## React Compiler
+- Create todos with a title and priority (`low`, `medium`, `high`)
+- Mark todos as completed/uncompleted
+- Edit todo title and priority inline
+- Delete todos
+- Filter by `all`, `completed`, or `remaining`
+- Persist todos in `localStorage` so data survives refreshes
+- Show a congratulatory message when all todos are completed
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech stack
 
-## Expanding the ESLint configuration
+- React 19
+- TypeScript
+- Vite
+- Mantine (`@mantine/core`)
+- ESLint
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Project structure
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```text
+src/
+|-- App.tsx
+|-- main.tsx
+|-- index.css
+|-- components/
+|  |-- CongratsMessage.tsx
+|  |-- FilterBar.tsx
+|  |-- TodoList/
+|     |-- TodoInput.tsx
+|     |-- TodoItem.tsx
+|     |-- TodoList.tsx
+|-- types/
+    |-- todo.ts
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Local setup
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### Prerequisites
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- Node.js 20+ (or current LTS)
+- Bun (recommended for this repo)
+
+### Install dependencies
+
+```bash
+bun install
 ```
+
+If you prefer npm:
+
+```bash
+npm install
+```
+
+## Run the project
+
+Start dev server:
+
+```bash
+bun run dev
+```
+
+Build for production:
+
+```bash
+bun run build
+```
+
+Preview production build:
+
+```bash
+bun run preview
+```
+
+Lint the code:
+
+```bash
+bun run lint
+```
+
+## How it works
+
+- App state is managed in `src/App.tsx`
+- Todos are read from `localStorage` on startup
+- Any change to todos is synced back to `localStorage` with `useEffect`
+- UI is composed from small focused components in `src/components`
+
+## Notes
+
+- This is a frontend-only app (no backend/database)
+- Data is stored per-browser in local storage
