@@ -1,8 +1,4 @@
-import type { Todo } from "../../types/todo";
-
-type TodoInputProps = {
-  setTodos: React.Dispatch<React.SetStateAction<Todo[]>>;
-};
+import type { Todo, TodoInputProps } from "../../types/todo";
 
 function TodoInput({ setTodos }: TodoInputProps) {
   return (
