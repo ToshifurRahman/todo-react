@@ -1,7 +1,7 @@
 import { useState } from "react";
 import "./App.css";
 import FilterBar from "./components/FilterBar";
-import TodoInput from "./components/TodoInput";
+import TodoInput from "./components/TodoList/TodoInput";
 import TodoList from "./components/TodoList/TodoList";
 import type { Todo } from "./types/todo";
 
