@@ -1,9 +1,4 @@
-type FilterBarProps = {
-  filter: "all" | "completed" | "remaining";
-  setFilter: React.Dispatch<
-    React.SetStateAction<"all" | "completed" | "remaining">
-  >;
-};
+import type { FilterBarProps } from "../types/todo";
 
 function FilterBar({ filter, setFilter }: FilterBarProps) {
   return (
