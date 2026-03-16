@@ -6,3 +6,14 @@ export interface Todo {
 }
 
 type Priority = "low" | "medium" | "high";
+
+export type TodoItemProps = {
+  todo: Todo;
+  setTodos: React.Dispatch<React.SetStateAction<Todo[]>>;
+};
+
+export type TodoEditProps = {
+  todo: Todo;
+  setTodos: React.Dispatch<React.SetStateAction<Todo[]>>;
+  onCancel: () => void;
+};
